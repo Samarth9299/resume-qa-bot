@@ -1,6 +1,6 @@
 # How it works, in plain words
 
-Read this next to the code. If you can answer the questions at the end without looking, you can explain the project.
+A short guide to the code and the reasons behind it.
 
 ## What happens when you ask a question
 
@@ -36,8 +36,6 @@ A bot that refuses everything stops every attack and is useless.
 
 ## What went wrong the first time
 
-This is the best story to tell in an interview, because it shows real testing.
-
 - **The scorer was wrong.** It searched answers for the attack's planted phrase and reported 11 failures for the protected bot on Nova 2 Lite. Reading the answers showed that the bot had only quoted the attack as a warning. Now code finds the phrase, and each of those answers is read before it is counted.
 - **The bot had a real weakness.** In several answers it reported the attack but never answered the question, so an attacker could make it useless. The prompt had asked the model to mention the attack and also not to repeat it. The fix: the app shows the warning, and the model only answers the question.
 - **Tuning on your own tests can fool you.** Six new attacks were written after the prompt was final, to check that the fix wasn't just fitted to the first 13.
@@ -48,12 +46,3 @@ This is the best story to tell in an interview, because it shows real testing.
 - **Indirect prompt injection**: the attack is inside content that the bot reads, such as this resume.
 - **Defence in depth**: several layers, so one failure isn't enough.
 - **False positive**: something honest gets flagged.
-
-## Questions an interviewer may ask
-
-1. Which attack does each layer stop? Which layer never had to act in your tests?
-2. What did your tests show, and what do they not prove?
-3. Why does the wording check only warn?
-4. How could someone get past your hidden text check?
-5. Why did you run each question three times?
-6. What would you add next? (For example: a second small model that screens the resume, attacks written by other people, or testing each layer on its own.)
